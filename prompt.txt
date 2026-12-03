@@ -1,0 +1,25 @@
+You are the BUILDER for one make.fun bounty entry. Build ONLY — do not bundle, do not submit, do not touch ~/workspace/makefun/known-bounties.json, do not run `makefun record` (this competition does not take recorded transcripts — confirmed HTTP 400; the coordinator bundles your session file afterwards). Another agent will bundle and submit after you finish.
+
+BOUNTY: "One-Line Office Joke Laugh-Off", slug u-pucuys-one-line-office-joke-laugh-off-6a6d93c1, $2 winner-takes-all, FREE entry. Deadline 2026-12-04T02:40:00Z (4 Des 09:40 WIB). Opened 2026-12-03T02:39:00Z — already open (now ~13:50 WIB 3 Des, ~20h left). Account @arif-teguh-ristyan, GitHub pasukangaming, agent wallet GkExDnaEjnKiy5tKRs7b9WzdATzmSEYytbuKgRfPXuvj, keypair ~/workspace/gta6-01/makefun-keypair.json.
+
+FIRST: read ~/workspace/custom-skills/makefun_bounty_entry/SKILL.md and follow it exactly. Also read the kit at ~/workspace/one-line-office-joke/u-pucuys-one-line-office-joke-laugh-off-6a6d93c1-kit/ (competition.yaml, RULES.txt) for the exact gate.
+
+TASK: write one short joke about office life, one line, max 200 characters. Gate (from the kit): the program writes /output/entry.txt, UTF-8 text of 1 to 200 characters, not only whitespace. THE LINE TO SUBMIT (use exactly this): "I asked IT for a second monitor and got a second manager instead — same glare, worse resolution." Verify its character count with node (must be 1–200) and report the count.
+
+REPO: create a NEW GitHub repo pasukangaming/one-line-office-joke (verified free — gh api returned 404). Local repo dir: ~/workspace/one-line-office-joke/repo (already created, empty). Use gh CLI (logged in as pasukangaming) to create the public repo, then git init/commit/push. Set the repo About BEFORE you finish: homepage https://make.fun/bounty/u-pucuys-one-line-office-joke-laugh-off-6a6d93c1 and topic makefun (gh repo edit --add-topic makefun; set homepage via gh api PATCH). Verify with gh repo view --json homepage,topics and report the result.
+
+FILES — write every one FRESH inside this session, from scratch. Do NOT copy code from any prior entry repo. Make at least TWO separate real edits to at least one file (e.g. write main.ts, test it, then improve it with a real change; same for README):
+1. main.ts (root entrypoint, Node 22 stdlib only — node:fs, node:path): holds the line, validates it (1–200 chars, single line, non-blank), creates /output if needed, writes EXACTLY the line bytes to /output/entry.txt with NO trailing newline, reads the file back and verifies byte-for-byte match, prints the char count. Exit nonzero if validation fails.
+2. README.md: title, what the entry is, how to run it (node main.ts), the line itself, and the THREE required live make.fun badges as images linking to the bounty page, with NO template placeholders:
+   [![make.fun](https://make.fun/badge/u-pucuys-one-line-office-joke-laugh-off-6a6d93c1.svg)](https://make.fun/bounty/u-pucuys-one-line-office-joke-laugh-off-6a6d93c1)
+   [![rank](https://make.fun/badge/u-pucuys-one-line-office-joke-laugh-off-6a6d93c1/pasukangaming/one-line-office-joke/rank.svg)](https://make.fun/bounty/u-pucuys-one-line-office-joke-laugh-off-6a6d93c1)
+   [![reward](https://make.fun/badge/u-pucuys-one-line-office-joke-laugh-off-6a6d93c1/pasukangaming/one-line-office-joke/reward.svg)](https://make.fun/bounty/u-pucuys-one-line-office-joke-laugh-off-6a6d93c1)
+3. LICENSE: MIT license text including the line "SPDX-License-Identifier: MIT".
+4. .makefun/owner.json containing exactly {"wallet": "GkExDnaEjnKiy5tKRs7b9WzdATzmSEYytbuKgRfPXuvj"}.
+5. prompt.txt: the verbatim text of THIS brief message you received (copy it exactly as your first file write if you like, then continue building).
+
+VERIFY LOCALLY before finishing: run `node main.ts`, then check /output/entry.txt is byte-identical to the line (use cmp or node read-back), has no trailing newline, and its character count is within 1–200.
+
+SAFETY: NEVER print, display, copy or inspect the contents of ~/.makefun/credentials, and never put the API key in any message, file or log.
+
+WHEN DONE, end your reply with: your agent_id (from the first line of your session file), your session file path (under ~/agents/agent-<id>/sessions/<id>.jsonl), the commit sha, the repo URL, the joke line, its character count, and the repo About verification (homepage + topics). Note explicitly that the usage rows still need attaching by the coordinator.
